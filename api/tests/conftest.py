@@ -21,5 +21,6 @@ def test_data() -> tuple[pd.DataFrame, pd.Series]:
 
 @pytest.fixture(scope="session")
 def predictions(artifacts: ModelArtifacts, test_data: tuple[pd.DataFrame, pd.Series]) -> np.ndarray:
+    """Previsões do modelo sob avaliação para o conjunto de teste."""
     features, _ = test_data
     return artifacts.model.predict(features)

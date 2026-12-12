@@ -14,7 +14,7 @@ class HealthResponse(BaseModel):
 
 
 class FormField(BaseModel):
-    """Descrição de um campo de entrada, usada pelo front-end para montar o formulário."""
+    """Descrição de um campo de entrada, usada pelo front-end para aplicar as faixas aceitas."""
 
     name: str = Field(examples=["weight"])
     description: str = Field(examples=["Peso em kg"])

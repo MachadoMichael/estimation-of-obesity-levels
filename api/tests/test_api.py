@@ -10,7 +10,7 @@ from schemas.system import build_form_options
 VALID_PAYLOAD = PredictionRequest.model_config["json_schema_extra"]["example"]
 OPTIONS_BY_COLUMN = {
     field.serialization_alias: option
-    for field, option in zip(PredictionRequest.model_fields.values(), build_form_options().fields)
+    for field, option in zip(PredictionRequest.model_fields.values(), build_form_options().fields, strict=True)
 }
 
 

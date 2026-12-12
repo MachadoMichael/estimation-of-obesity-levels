@@ -22,8 +22,7 @@ prediction_tag = Tag(name="Predição", description="Classificação do nível d
 def validation_error_response(error: ValidationError) -> Response:
     """Informa o campo e o motivo de cada erro, sem devolver os valores enviados."""
     details = [
-        {"field": ".".join(str(part) for part in item["loc"]), "message": item["msg"]}
-        for item in error.errors()
+        {"field": ".".join(str(part) for part in item["loc"]), "message": item["msg"]} for item in error.errors()
     ]
     response = jsonify(message="Dados inválidos.", errors=details)
     response.status_code = 422

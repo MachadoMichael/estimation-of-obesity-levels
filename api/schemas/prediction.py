@@ -57,9 +57,7 @@ class PredictionRequest(BaseModel):
     )
     snacking: Frequency = Field(serialization_alias="CAEC", description="Come entre as refeições")
     smoker: YesNo = Field(serialization_alias="SMOKE", description="É fumante")
-    water_intake: float = Field(
-        ge=1, le=3, serialization_alias="CH2O", description="Consumo diário de água (1 a 3)"
-    )
+    water_intake: float = Field(ge=1, le=3, serialization_alias="CH2O", description="Consumo diário de água (1 a 3)")
     calorie_monitoring: YesNo = Field(serialization_alias="SCC", description="Monitora as calorias ingeridas")
     physical_activity: float = Field(
         ge=0, le=3, serialization_alias="FAF", description="Frequência de atividade física (0 a 3)"

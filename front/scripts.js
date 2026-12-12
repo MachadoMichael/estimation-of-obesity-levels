@@ -36,7 +36,10 @@ function updateStepper() {
 
 function focusStep(step) {
   step.querySelector("legend, h2").focus({ preventScroll: true });
-  document.querySelector(".stepper").scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "nearest" });
+  document.querySelector(".stepper").scrollIntoView({
+    behavior: reducedMotion.matches ? "auto" : "smooth",
+    block: "nearest",
+  });
 }
 
 function playAnimation(element, className) {
@@ -171,10 +174,12 @@ async function checkApi() {
     const response = await fetch(`${API_URL}/health`);
     const health = await response.json();
     setApiStatus(true, `API conectada (modelo ${health.model})`);
-    await applyFieldLimits();
   } catch {
     setApiStatus(false, "API indisponível. Inicie a API para obter a estimativa.");
+    return;
   }
+  // Se as faixas não puderem ser lidas, o formulário mantém as definidas no HTML
+  applyFieldLimits().catch(() => {});
 }
 
 async function applyFieldLimits() {

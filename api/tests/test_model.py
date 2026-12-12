@@ -45,7 +45,7 @@ def test_every_class_meets_minimum_recall(artifacts: ModelArtifacts, test_data, 
     recalls = recall_score(target, predictions, labels=artifacts.classes, average=None)
     below_minimum = {
         label: round(float(recall), 3)
-        for label, recall in zip(artifacts.classes, recalls)
+        for label, recall in zip(artifacts.classes, recalls, strict=True)
         if recall < MIN_RECALL_PER_CLASS
     }
     assert not below_minimum, f"Classes com recall abaixo de {MIN_RECALL_PER_CLASS}: {below_minimum}"
