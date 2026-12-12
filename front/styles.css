@@ -1,5 +1,8 @@
 :root {
-  --color-background: #eaefec;
+  --color-page: #2f6b5e;
+  --color-on-page: #ffffff;
+  --color-on-page-muted: rgba(255, 255, 255, 0.8);
+  --color-on-page-faint: rgba(255, 255, 255, 0.35);
   --color-surface: #ffffff;
   --color-ink: #1f2a2e;
   --color-muted: #5b6a6f;
@@ -16,10 +19,13 @@
 
   --radius-field: 6px;
   --radius-panel: 12px;
+  --step-padding: 1.75rem;
+  --actions-height: 3rem;
 
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --duration-leave: 160ms;
+  --ease-slide: cubic-bezier(0.22, 0.8, 0.24, 1);
   --duration-enter: 320ms;
+  --duration-step: 480ms;
 }
 
 *,
@@ -30,8 +36,8 @@
 
 body {
   margin: 0;
-  background: var(--color-background);
-  color: var(--color-ink);
+  background: var(--color-page);
+  color: var(--color-on-page);
   font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.5;
@@ -65,7 +71,7 @@ h1 {
 .page-header p {
   max-width: 40rem;
   margin: 0;
-  color: var(--color-muted);
+  color: var(--color-on-page-muted);
 }
 
 .page-header .api-status {
@@ -81,19 +87,19 @@ h1 {
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
-  background: var(--color-muted);
+  background: var(--color-on-page-faint);
 }
 
 .api-status.is-online::before {
-  background: var(--color-success);
+  background: #9be6b4;
 }
 
 .page-header .api-status.is-offline {
-  color: var(--color-error);
+  color: #ffd9d4;
 }
 
 .api-status.is-offline::before {
-  background: var(--color-error);
+  background: #ff9e92;
 }
 
 /* Indicador de etapas */
@@ -124,12 +130,12 @@ h1 {
 
 .stepper ol::before {
   right: 12.5%;
-  background: var(--color-line);
+  background: var(--color-on-page-faint);
 }
 
 .stepper ol::after {
   width: calc(75% * var(--progress));
-  background: var(--color-primary);
+  background: var(--color-on-page);
   transition: width var(--duration-enter) var(--ease-out);
 }
 
@@ -144,10 +150,15 @@ h1 {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--color-muted);
+  color: var(--color-on-page-muted);
   font: inherit;
   font-size: 0.875rem;
   cursor: pointer;
+}
+
+.stepper-step:focus-visible {
+  outline-color: var(--color-on-page);
+  outline-offset: 4px;
 }
 
 .stepper-step:disabled {
@@ -160,9 +171,9 @@ h1 {
   place-items: center;
   width: 2rem;
   height: 2rem;
-  border: 2px solid var(--color-line);
+  border: 2px solid var(--color-on-page-faint);
   border-radius: 50%;
-  background: var(--color-background);
+  background: var(--color-page);
   font-weight: 600;
   transition: background-color var(--duration-enter), border-color var(--duration-enter), color var(--duration-enter);
 }
@@ -173,40 +184,59 @@ h1 {
 }
 
 .stepper-step.is-complete .stepper-number {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
-  color: #ffffff;
+  border-color: var(--color-on-page);
+  background: var(--color-on-page);
+  color: var(--color-page);
 }
 
 .stepper-step[aria-current="step"] {
-  color: var(--color-ink);
+  color: var(--color-on-page);
   font-weight: 600;
 }
 
 .stepper-step[aria-current="step"] .stepper-number {
-  border-color: var(--color-primary);
-  background: var(--color-surface);
-  color: var(--color-primary);
-  box-shadow: 0 0 0 4px var(--color-primary-soft);
+  border-color: var(--color-on-page);
+  color: var(--color-on-page);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.18);
 }
 
 .stepper-step:not(:disabled):not([aria-current="step"]):hover .stepper-label {
-  color: var(--color-ink);
+  color: var(--color-on-page);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-/* Etapas do formulário */
+/* Etapas do formulário: todas ocupam a mesma área, que assume a altura da maior etapa.
+   Assim a próxima desliza sobre a anterior sem que a página mude de altura. */
+
+.steps {
+  display: grid;
+  overflow-x: clip;
+}
+
+.steps form {
+  display: contents;
+}
 
 .step {
+  grid-area: 1 / 1;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  align-content: start;
   gap: 1.25rem 1.5rem;
+  position: relative;
   margin: 0;
-  padding: 1.75rem;
-  border: 1px solid var(--color-line);
+  padding: var(--step-padding);
+  padding-bottom: calc(var(--step-padding) * 2 + var(--actions-height));
+  border: 0;
   border-radius: var(--radius-panel);
   background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: 0 1px 2px rgba(17, 46, 40, 0.2), 0 16px 40px rgba(17, 46, 40, 0.25);
+}
+
+.step[inert] {
+  visibility: hidden;
 }
 
 legend {
@@ -293,11 +323,13 @@ select:focus-visible {
 }
 
 .step-actions {
-  grid-column: 1 / -1;
+  position: absolute;
+  right: var(--step-padding);
+  bottom: var(--step-padding);
+  left: var(--step-padding);
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  padding-top: 0.5rem;
 }
 
 .step-actions > :only-child {
@@ -413,42 +445,37 @@ select:focus-visible {
   transform: scaleY(1.75);
 }
 
-.result .step-actions {
-  margin-top: 2rem;
-}
-
 /* Transições entre etapas */
 
-.step.is-leaving-forward {
-  animation: leave-forward var(--duration-leave) ease-in forwards;
-}
-
+.step.is-entering-forward,
 .step.is-leaving-backward {
-  animation: leave-backward var(--duration-leave) ease-in forwards;
+  z-index: 2;
 }
 
 .step.is-entering-forward {
-  animation: enter-forward var(--duration-enter) var(--ease-out);
+  animation: slide-in var(--duration-step) var(--ease-slide);
+}
+
+.step.is-leaving-forward {
+  animation: recede var(--duration-step) var(--ease-slide) forwards;
+}
+
+.step.is-leaving-backward {
+  animation: slide-in var(--duration-step) var(--ease-slide) reverse forwards;
 }
 
 .step.is-entering-backward {
-  animation: enter-backward var(--duration-enter) var(--ease-out);
+  animation: recede var(--duration-step) var(--ease-slide) reverse;
 }
 
-@keyframes leave-forward {
-  to { opacity: 0; transform: translateX(-1.5rem); }
+@keyframes slide-in {
+  from { transform: translateX(105%); }
+  to { transform: translateX(0); }
 }
 
-@keyframes leave-backward {
-  to { opacity: 0; transform: translateX(1.5rem); }
-}
-
-@keyframes enter-forward {
-  from { opacity: 0; transform: translateX(1.5rem); }
-}
-
-@keyframes enter-backward {
-  from { opacity: 0; transform: translateX(-1.5rem); }
+@keyframes recede {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(0.96); opacity: 0.5; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -462,7 +489,7 @@ select:focus-visible {
 
 .page-footer {
   padding-block: 3rem;
-  color: var(--color-muted);
+  color: var(--color-on-page-muted);
   font-size: 0.8125rem;
 }
 
@@ -476,7 +503,8 @@ select:focus-visible {
   }
 
   .step {
-    padding: 1.25rem;
+    --step-padding: 1.25rem;
+    --actions-height: 7rem;
   }
 
   .stepper-step {

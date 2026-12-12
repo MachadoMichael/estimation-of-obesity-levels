@@ -66,11 +66,13 @@ async function goToStep(target) {
   state.isAnimating = true;
   updateStepper();
 
-  await playAnimation(leaving, `is-leaving-${direction}`);
-  leaving.hidden = true;
-  entering.hidden = false;
+  entering.inert = false;
+  await Promise.all([
+    playAnimation(leaving, `is-leaving-${direction}`),
+    playAnimation(entering, `is-entering-${direction}`),
+  ]);
+  leaving.inert = true;
   focusStep(entering);
-  await playAnimation(entering, `is-entering-${direction}`);
 
   state.isAnimating = false;
 }
