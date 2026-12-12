@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estimativa do Nível de Obesidade</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="scripts.js" defer></script>
+</head>
+<body>
+  <header class="page-header">
+    <h1>Estimativa do Nível de Obesidade</h1>
+    <p>Responda ao questionário sobre hábitos alimentares e condição física para estimar o nível de obesidade com um modelo de machine learning.</p>
+    <p id="api-status" class="api-status" role="status">Verificando a conexão com a API…</p>
+  </header>
+
+  <main>
+    <form id="prediction-form" novalidate>
+      <fieldset>
+        <legend>Dados pessoais</legend>
+
+        <div class="field">
+          <label for="gender">Gênero</label>
+          <select id="gender" name="gender" required>
+            <option value="" selected disabled>Selecione</option>
+            <option value="Female">Feminino</option>
+            <option value="Male">Masculino</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="age">Idade (anos)</label>
+          <input type="number" id="age" name="age" min="14" max="61" step="1" required>
+        </div>
+
+        <div class="field">
+          <label for="height">Altura (m)</label>
+          <input type="number" id="height" name="height" min="1.45" max="1.98" step="0.01" placeholder="1,70" required>
+        </div>
+
+        <div class="field">
+          <label for="weight">Peso (kg)</label>
+          <input type="number" id="weight" name="weight" min="39" max="173" step="0.1" required>
+        </div>
+
+        <div class="field">
+          <label for="family_history">Algum familiar tem ou teve sobrepeso?</label>
+          <select id="family_history" name="family_history" required>
+            <option value="" selected disabled>Selecione</option>
+            <option value="yes">Sim</option>
+            <option value="no">Não</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Hábitos alimentares</legend>
+
+        <div class="field">
+          <label for="high_caloric_food">Come alimentos muito calóricos com frequência?</label>
+          <select id="high_caloric_food" name="high_caloric_food" required>
+            <option value="" selected disabled>Selecione</option>
+            <option value="yes">Sim</option>
+            <option value="no">Não</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="vegetable_frequency">Costuma comer vegetais nas refeições?</label>
+          <select id="vegetable_frequency" name="vegetable_frequency" required>
+            <option value="" selected disabled>Selecione</option>
+            <option value="1">Nunca</option>
+            <option value="2">Às vezes</option>
+            <option value="3">Sempre</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="main_meals">Quantas refeições principais faz por dia?</label>
+          <select id="main_meals" name="main_meals" required>
+            <option value="" selected disabled>Selecione</option>
+            <option value="1">Entre 1 e 2</option>
+            <option value="3">Três</option>
+            <option value="4">Mais de três</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="snacking">Come entre as refeições?</label>
+          <select id="snacking" name="snacking" required>
+            <option value="" selected disabled>Selecione</option>
+            <option value="no">Não</option>
+            <option value="Sometimes">Às vezes</option>
+            <option value="Frequently">Frequentemente</option>
+            <option value="Always">Sempre</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="water_intake">Quanta água bebe por dia?</label>
+          <select id="water_intake" name="water_intake" required>
+            <option value="" selected disabled>Selecione</option>
+            <option value="1">Menos de 1 litro</option>
+            <option value="2">Entre 1 e 2 litros</option>
+            <option value="3">Mais de 2 litros</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="calorie_monitoring">Monitora as calorias que consome?</label>
+          <select id="calorie_monitoring" name="calorie_monitoring" required>
+            <option value="" selected disabled>Selecione</option>
+            <option value="yes">Sim</option>
+            <option value="no">Não</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="alcohol">Com que frequência consome bebidas alcoólicas?</label>
+          <select id="alcohol" name="alcohol" required>
+            <option value="" selected disabled>Selecione</option>
+            <option value="no">Não bebo</option>
+            <option value="Sometimes">Às vezes</option>
+            <option value="Frequently">Frequentemente</option>
+            <option value="Always">Sempre</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Condição física e rotina</legend>
+
+        <div class="field">
+          <label for="smoker">É fumante?</label>
+          <select id="smoker" name="smoker" required>
+            <option value="" selected disabled>Selecione</option>
+            <option value="yes">Sim</option>
+            <option value="no">Não</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="physical_activity">Com que frequência pratica atividade física?</label>
+          <select id="physical_activity" name="physical_activity" required>
+            <option value="" selected disabled>Selecione</option>
+            <option value="0">Não pratico</option>
+            <option value="1">1 ou 2 dias por semana</option>
+            <option value="2">2 a 4 dias por semana</option>
+            <option value="3">4 a 5 dias por semana</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="screen_time">Quanto tempo usa celular, computador ou TV por dia?</label>
+          <select id="screen_time" name="screen_time" required>
+            <option value="" selected disabled>Selecione</option>
+            <option value="0">De 0 a 2 horas</option>
+            <option value="1">De 3 a 5 horas</option>
+            <option value="2">Mais de 5 horas</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="transportation">Qual meio de transporte usa normalmente?</label>
+          <select id="transportation" name="transportation" required>
+            <option value="" selected disabled>Selecione</option>
+            <option value="Automobile">Carro</option>
+            <option value="Motorbike">Moto</option>
+            <option value="Bike">Bicicleta</option>
+            <option value="Public_Transportation">Transporte público</option>
+            <option value="Walking">A pé</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <p class="privacy-notice">Os dados informados são usados apenas para calcular a estimativa e não são armazenados.</p>
+
+      <button type="submit" id="submit-button">Estimar nível de obesidade</button>
+    </form>
+
+    <section id="result" class="result" aria-live="polite" hidden>
+      <h2>Resultado</h2>
+      <p class="result-label" id="result-label"></p>
+      <p class="result-confidence" id="result-confidence"></p>
+    </section>
+
+    <p id="error-message" class="error-message" role="alert" hidden></p>
+  </main>
+
+  <footer class="page-footer">
+    <p>Estimativa feita por um modelo treinado com dados de pessoas do México, Peru e Colômbia. Não substitui uma avaliação médica.</p>
+  </footer>
+</body>
+</html>
