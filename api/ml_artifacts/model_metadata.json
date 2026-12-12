@@ -1,0 +1,92 @@
+{
+  "model": "SVM",
+  "sklearn_version": "1.6.1",
+  "classes": [
+    "Insufficient_Weight",
+    "Normal_Weight",
+    "Overweight_Level_I",
+    "Overweight_Level_II",
+    "Obesity_Type_I",
+    "Obesity_Type_II",
+    "Obesity_Type_III"
+  ],
+  "numeric_features": {
+    "Age": {
+      "min": 15.0,
+      "max": 61.0
+    },
+    "Height": {
+      "min": 1.456346,
+      "max": 1.98
+    },
+    "Weight": {
+      "min": 39.0,
+      "max": 160.639405
+    },
+    "FCVC": {
+      "min": 1.0,
+      "max": 3.0
+    },
+    "NCP": {
+      "min": 1.0,
+      "max": 4.0
+    },
+    "CH2O": {
+      "min": 1.0,
+      "max": 3.0
+    },
+    "FAF": {
+      "min": 0.0,
+      "max": 3.0
+    },
+    "TUE": {
+      "min": 0.0,
+      "max": 2.0
+    }
+  },
+  "categorical_features": {
+    "Gender": [
+      "Female",
+      "Male"
+    ],
+    "family_history_with_overweight": [
+      "no",
+      "yes"
+    ],
+    "FAVC": [
+      "no",
+      "yes"
+    ],
+    "CAEC": [
+      "Always",
+      "Frequently",
+      "Sometimes",
+      "no"
+    ],
+    "SMOKE": [
+      "no",
+      "yes"
+    ],
+    "SCC": [
+      "no",
+      "yes"
+    ],
+    "CALC": [
+      "Always",
+      "Frequently",
+      "Sometimes",
+      "no"
+    ],
+    "MTRANS": [
+      "Automobile",
+      "Bike",
+      "Motorbike",
+      "Public_Transportation",
+      "Walking"
+    ]
+  },
+  "test_metrics": {
+    "accuracy": 0.9569,
+    "f1_macro": 0.9562
+  }
+}
