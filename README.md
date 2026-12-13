@@ -6,7 +6,7 @@ Um modelo de machine learning classifica o nível de obesidade de uma pessoa em 
 
 [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MachadoMichael/estimation-of-obesity-levels/blob/main/notebook/mvp_obesidade.ipynb)
 
-**Vídeo de apresentação:** _link a ser adicionado_
+**Vídeo de apresentação:** [YouTube](https://youtu.be/sXNj0miSvFM)
 
 ## Sumário
 
