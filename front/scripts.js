@@ -35,7 +35,7 @@ function updateStepper() {
 }
 
 function focusStep(step) {
-  step.querySelector("legend, h2").focus({ preventScroll: true });
+  step.querySelector("h2").focus({ preventScroll: true });
   document.querySelector(".stepper").scrollIntoView({
     behavior: reducedMotion.matches ? "auto" : "smooth",
     block: "nearest",

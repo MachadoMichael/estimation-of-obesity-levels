@@ -46,8 +46,8 @@
 
     <div class="steps">
       <form id="prediction-form" novalidate>
-        <fieldset class="step">
-          <legend tabindex="-1">Dados pessoais</legend>
+        <section class="step" role="group" aria-labelledby="step-personal-title">
+          <h2 id="step-personal-title" class="step-title" tabindex="-1">Dados pessoais</h2>
 
           <div class="field">
             <label for="gender">Gênero</label>
@@ -85,10 +85,10 @@
           <div class="step-actions">
             <button type="button" class="button-primary" data-action="next">Próximo</button>
           </div>
-        </fieldset>
+        </section>
 
-        <fieldset class="step" inert>
-          <legend tabindex="-1">Hábitos alimentares</legend>
+        <section class="step" role="group" aria-labelledby="step-eating-title" inert>
+          <h2 id="step-eating-title" class="step-title" tabindex="-1">Hábitos alimentares</h2>
 
           <div class="field">
             <label for="high_caloric_food">Come alimentos muito calóricos com frequência?</label>
@@ -164,10 +164,10 @@
             <button type="button" class="button-secondary" data-action="back">Voltar</button>
             <button type="button" class="button-primary" data-action="next">Próximo</button>
           </div>
-        </fieldset>
+        </section>
 
-        <fieldset class="step" inert>
-          <legend tabindex="-1">Condição física e rotina</legend>
+        <section class="step" role="group" aria-labelledby="step-physical-title" inert>
+          <h2 id="step-physical-title" class="step-title" tabindex="-1">Condição física e rotina</h2>
 
           <div class="field">
             <label for="smoker">É fumante?</label>
@@ -219,7 +219,7 @@
             <button type="button" class="button-secondary" data-action="back">Voltar</button>
             <button type="submit" class="button-primary" id="submit-button">Estimar nível de obesidade</button>
           </div>
-        </fieldset>
+        </section>
       </form>
 
       <section id="result" class="step result" aria-labelledby="result-title" inert>

@@ -53,8 +53,7 @@ main,
 }
 
 h1,
-h2,
-legend {
+h2 {
   font-family: var(--font-display);
   font-weight: 600;
   line-height: 1.2;
@@ -237,16 +236,13 @@ h1 {
   visibility: hidden;
 }
 
-legend {
-  float: left;
+.step-title {
   grid-column: 1 / -1;
-  margin-bottom: 0.25rem;
-  padding: 0;
+  margin: 0 0 0.25rem;
   font-size: 1.375rem;
 }
 
-legend:focus,
-.result h2:focus {
+h2:focus {
   outline: none;
 }
 
